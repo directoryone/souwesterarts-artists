@@ -22,6 +22,14 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Every (image, width) variant the optimizer builds is a full fetch of the
+    // original from Supabase storage, and storage only sends max-age=3600, so
+    // variants expired hourly. One crawl on 2026-12-02 pulled 4.7 GB of cached
+    // egress — the free plan's whole month. Fewer widths and a week-long cache
+    // cut both the fan-out and the refetches. 7 days, not longer, because the
+    // site scanner re-uploads covers to the same path.
+    minimumCacheTTL: 604800,
+    deviceSizes: [640, 828, 1200, 1920],
     remotePatterns: [
       {
         protocol: "https",
