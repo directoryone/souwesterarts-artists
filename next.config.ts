@@ -29,11 +29,6 @@ const nextConfig: NextConfig = {
     // cut both the fan-out and the refetches. 7 days, not longer, because the
     // site scanner re-uploads covers to the same path.
     minimumCacheTTL: 604800,
-    // This Vercel team is on Hobby and ran out of image optimization on
-    // 2026-12-03: every uncached variant answered 402 and images broke site-wide.
-    // Serve the stored originals directly instead (they were recompressed to
-    // ≤2000px the same day). Remove this line to go back to the optimizer.
-    unoptimized: true,
     deviceSizes: [640, 828, 1200, 1920],
     remotePatterns: [
       {
